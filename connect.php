@@ -5,7 +5,4 @@
   $database = 'ban_hang' ;
 
   $conn = new mysqLi($server,$user,$pass,$database);
-
-
-
 ?>

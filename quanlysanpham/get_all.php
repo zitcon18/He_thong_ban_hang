@@ -2,7 +2,7 @@
 
 header("Content-Type: application/json");
 
-include "connect.php";
+include "../connect.php";
 
 $sql = "SELECT * FROM sanpham";
 $result = $conn->query($sql);

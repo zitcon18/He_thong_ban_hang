@@ -10,12 +10,14 @@ if (!isset($data->Email) || !isset($data->MatKhau)) {
 }
 
 // Lấy dữ liệu từ client
-$Email = $conn->real_escape_string($data->Email);
+$Email = $data->Email;
 $MatKhau = $data->MatKhau;
 
 // Kiểm tra người dùng trong CSDL
-$sql = "SELECT * FROM nguoidung WHERE Email = '$Email'";
-$result = $conn->query($sql);
+$stmt = $conn->prepare("SELECT * FROM nguoidung WHERE Email = ?");
+$stmt->bind_param("s", $Email);
+$stmt->execute();
+$result = $stmt->get_result();
 
 if ($result->num_rows > 0) {
     $user = $result->fetch_assoc();

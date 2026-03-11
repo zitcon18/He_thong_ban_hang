@@ -2,7 +2,7 @@
 
 header("Content-Type: application/json");
 
-include "connect.php";
+include "../connect.php";
 
 $data = json_decode(file_get_contents("php://input"), true);
 
@@ -10,8 +10,8 @@ $ID = $data['ID'];
 
 // Kiểm tra quyền Admin
 session_start();
-if(!isset($_SESSION['user_level']) || $_SESSION['user_level'] != 1){
-    echo json_encode(["messagge"=>"Tài khoản của bạn không có quyền xóa đơn hàng"]);
+if (!isset($_SESSION['user_level']) || $_SESSION['user_level'] != 1) {
+    echo json_encode(["messagge" => "Tài khoản của bạn không có quyền xóa đơn hàng"]);
     exit;
 }
 
@@ -24,10 +24,10 @@ $stmt_ct->execute();
 $stmt = $conn->prepare("DELETE FROM donhang WHERE ID = ?");
 $stmt->bind_param("i", $ID);
 
-if($stmt->execute()){
-    echo json_encode(["message"=>"Xóa thành công"]);
-}else{
-    echo json_encode(["message"=>"Lỗi"]);
+if ($stmt->execute()) {
+    echo json_encode(["message" => "Xóa thành công"]);
+} else {
+    echo json_encode(["message" => "Lỗi"]);
 }
 
 $conn->close();

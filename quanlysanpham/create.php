@@ -8,14 +8,16 @@ $data = json_decode(file_get_contents("php://input"));
 
 $TenSP = $data->TenSP;
 $Gia = $data->Gia;
+$TongSL = isset($data->TongSL) ? $data->TongSL : 0; // Số lượng tồn kho
+$TrangThai = isset($data->TrangThai) ? $data->TrangThai : 1; // 1 = Còn hàng
 
-$sql = "INSERT INTO sanpham (TenSP, Gia)
-VALUES ('$TenSP','$Gia')";
+$stmt = $conn->prepare("INSERT INTO sanpham (TenSP, Gia, TongSL, TrangThai) VALUES (?, ?, ?, ?)");
+$stmt->bind_param("ssii", $TenSP, $Gia, $TongSL, $TrangThai);
 
-if($conn->query($sql)){
-    echo json_encode(["message"=>"Thêm sản phẩm thành công"]);
-}else{
-    echo json_encode(["message"=>"Lỗi"]);
+if ($stmt->execute()) {
+    echo json_encode(["message" => "Thêm sản phẩm thành công"]);
+} else {
+    echo json_encode(["message" => "Lỗi"]);
 }
 
 $conn->close();

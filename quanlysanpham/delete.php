@@ -8,12 +8,13 @@ $data = json_decode(file_get_contents("php://input"));
 
 $ID = $data->ID;
 
-$sql = "DELETE FROM sanpham WHERE ID='$ID'";
+$stmt = $conn->prepare("UPDATE sanpham SET TrangThai=0 WHERE ID=?");
+$stmt->bind_param("s", $ID);
 
-if($conn->query($sql)){
-    echo json_encode(["message"=>"Xóa thành công"]);
-}else{
-    echo json_encode(["message"=>"Lỗi"]);
+if ($stmt->execute()) {
+    echo json_encode(["message" => "Xóa thành công"]);
+} else {
+    echo json_encode(["message" => "Lỗi"]);
 }
 
 $conn->close();

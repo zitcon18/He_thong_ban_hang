@@ -13,7 +13,6 @@ $TrangThai = isset($data->TrangThai) ? $data->TrangThai : 1; // 1 = Còn hàng
 
 $stmt = $conn->prepare("INSERT INTO sanpham (TenSP, Gia, TongSL, TrangThai) VALUES (?, ?, ?, ?)");
 $stmt->bind_param("ssii", $TenSP, $Gia, $TongSL, $TrangThai);
-
 if ($stmt->execute()) {
     echo json_encode(["message" => "Thêm sản phẩm thành công"]);
 } else {

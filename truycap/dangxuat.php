@@ -1,13 +1,13 @@
 <?php
 header("Content-Type: application/json");
 
-// Start tracking session if needed
+// Bắt đầu phiên làm việc
 session_start();
 
-// Unset all of the session variables
+// Xóa tất cả các biến session
 $_SESSION = array();
 
-// If it's desired to kill the session, also delete the session cookie.
+
 if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();
     setcookie(
@@ -21,9 +21,9 @@ if (ini_get("session.use_cookies")) {
     );
 }
 
-// Finally, destroy the session.
+// Hủy session
 session_destroy();
 
-// Return successful JSON response
+// Trả về phản hồi
 echo json_encode(["message" => "Đăng xuất thành công", "success" => true]);
 ?>

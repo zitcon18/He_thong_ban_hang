@@ -14,7 +14,7 @@
   $id = $data->ID ?? '';
   if($id == ''){
     echo json_encode([
-      "success" => fales,
+      "success" => false,
       "message" => "Thieu ID user"
     ]);
     exit();
@@ -29,7 +29,7 @@
   }
   else{
     echo json_encode([
-      "success" => fales,
+      "success" => false,
       "messega" => "Loi khi xoa nguoi dung"
     ]);
   }
